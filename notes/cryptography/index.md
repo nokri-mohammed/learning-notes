@@ -24,6 +24,7 @@ description: "What cryptography is, and the few things worth remembering: encryp
 4. **[Caesar cipher](caesar-cipher.md)**
    - A substitution cipher: shift every letter by a fixed number. The shift is the key.
    - Only 25 shifts exist, so it is broken by trying them all.
+   - **Problem:** information leaking, the cipher text still shows patterns. **Solution:** random numbers, which is why the one-time pad exists.
 
 ## Playground
 
