@@ -13,6 +13,14 @@ One line per note, grouped by topic. The site is at https://nokri-mohammed.githu
 - [Reverse proxy](networking/reverse-proxy.md): one front door that routes requests to many backend services.
 - Interactive pages, on the live site: [file journey](https://nokri-mohammed.github.io/learning-notes/networking/file-journey.html), [TCP animation](https://nokri-mohammed.github.io/learning-notes/networking/tcp.html), [mind map](https://nokri-mohammed.github.io/learning-notes/networking/assets/networking.mindmap.html).
 
+## Cryptography
+
+- [Cryptography](cryptography/index.md): the subject page, with a definition and the key points.
+- [Encryption and hashing](cryptography/hashing-encryption.md): reversible with a key vs a one-way fingerprint.
+- [Symmetric encryption](cryptography/symmetric-encryption.md): one shared key, and how two sides get it safely.
+- [Asymmetric encryption](cryptography/asymmetric-encryption.md): a key pair, public locks and private unlocks.
+- [Caesar cipher](cryptography/caesar-cipher.md): shift every letter by a fixed number, and why it is easy to break.
+
 ## Project management
 
 - [Project management](project-management/index.md): the subject page, with a definition and the key points.
