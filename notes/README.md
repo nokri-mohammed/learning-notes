@@ -17,9 +17,10 @@ One line per note, grouped by topic. The site is at https://nokri-mohammed.githu
 
 - [Cryptography](cryptography/index.md): the subject page, with a definition and the key points.
 - [Encryption and hashing](cryptography/hashing-encryption.md): reversible with a key vs a one-way fingerprint.
-- [Symmetric encryption](cryptography/symmetric-encryption.md): one shared key, and how two sides get it safely.
+- [Symmetric encryption](cryptography/symmetric-encryption/index.md): one shared key, and how two sides get it safely.
+  - [Caesar cipher](cryptography/symmetric-encryption/caesar-cipher.md): shift every letter by a fixed number, and why it is easy to break.
+  - [Vigenère cipher](cryptography/symmetric-encryption/vigenere-cipher.md): Caesar with a keyword, and why its key space is much bigger.
 - [Asymmetric encryption](cryptography/asymmetric-encryption.md): a key pair, public locks and private unlocks.
-- [Caesar cipher](cryptography/caesar-cipher.md): shift every letter by a fixed number, and why it is easy to break.
 
 ## Project management
 

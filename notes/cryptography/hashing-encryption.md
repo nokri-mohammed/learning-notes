@@ -18,7 +18,7 @@ description: Encryption hides data and can be reversed with a key. Hashing makes
 - Symmetric: one shared key does both jobs. Fast. Example: AES.
 - Asymmetric: a key pair, a public key and a private key. Slower. Example: RSA.
 - In practice both are combined: first agree a shared key, then symmetric encryption carries the data. HTTPS does this.
-- Details: [Symmetric encryption](symmetric-encryption.md) (and how two sides get the same key safely) and [Asymmetric encryption](asymmetric-encryption.md).
+- Details: [Symmetric encryption](symmetric-encryption/index.md) (and how two sides get the same key safely) and [Asymmetric encryption](asymmetric-encryption.md).
 
 ## Hashing
 
@@ -46,7 +46,7 @@ flowchart LR
 
 ## Related
 
-- [Symmetric encryption](symmetric-encryption.md)
+- [Symmetric encryption](symmetric-encryption/index.md)
 - [Asymmetric encryption](asymmetric-encryption.md)
 - [Cryptography](index.md)
 - [Networking](../networking/index.md): TLS uses both.

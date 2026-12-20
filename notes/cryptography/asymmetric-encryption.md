@@ -58,11 +58,11 @@ sequenceDiagram
 
 ## In practice
 
-- Asymmetric is slow, so it is used to agree a shared key, and symmetric encryption carries the data. See [Symmetric encryption](symmetric-encryption.md) for how the key is agreed.
+- Asymmetric is slow, so it is used to agree a shared key, and symmetric encryption carries the data. See [Symmetric encryption](symmetric-encryption/index.md) for how the key is agreed.
 
 ## Related
 
-- [Symmetric encryption](symmetric-encryption.md)
+- [Symmetric encryption](symmetric-encryption/index.md)
 - [Encryption and hashing](hashing-encryption.md)
 - [Cryptography](index.md)
 - [Networking](../networking/index.md): TLS uses both.

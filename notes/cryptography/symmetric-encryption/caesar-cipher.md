@@ -23,17 +23,29 @@ shift 3: D E F G H I ... A B C
 - Spaces and punctuation are usually left as they are.
 - ROT13 is a shift of 13. Applying it twice gives the original text.
 
-## Why it is weak
+## Cracking the Caesar cipher
 
-- **Problem:** there are only 25 possible shifts. An attacker tries all of them (brute force) and reads the one that makes sense, in seconds.
-- Letters keep their frequency: in English, `E` is the most common letter, so the most common letter in the cipher text is probably `E` shifted.
-- **Solution:** none inside the cipher. Modern ciphers such as AES have keys with vast numbers of possibilities, and they scramble the letters rather than only shifting them.
+- **Problem:** the key space is tiny and the text keeps its shape, so an attacker can find the key without knowing it. There are two approaches.
 
-⚠️ **Information leaking:** the cipher text still gives away information about the message. In Caesar, common letters stay common, only under another name, so we can analyse the cipher text and crack it.
+**1. Brute-force attack**
+- There are only 26 possible keys (0 to 25, where 0 changes nothing), so try them all.
+- Decrypt with each key in the range 0 to alphabet size minus 1, and check whether the result makes sense.
+- The hard part is detecting English, see below.
+- Try it: the `brute_force` function in the [playground notebook](../playground/caesar.ipynb) prints every decryption.
 
-- **Fix:** use random numbers, so every letter gets its own random shift. This is the **one-time pad (OTP)**.
-- It only works if the key is truly random, at least as long as the message, kept secret and used once.
-- Example: `AAA` with shifts 5, 19, 2 becomes `FTC`. The repeated letter no longer shows.
+**Detecting English**
+- **Problem:** when cracking a cipher, a program must tell whether a decrypted text is English or not, without a person reading each result.
+- **Solution 1, a dictionary:** check whether the words are in a word list. Lists with most English words are available on the web. The notebook downloads one.
+- **Solution 2, machine learning:** train a model to detect the language. It works well, but needs a huge training set of English sentences.
+
+**2. Frequency analysis**
+- In an English text some letters are more frequent than others: `E`, `A`, `O`, `I` and `T`.
+- Shifting all letters by the same key does not change the distribution. It only moves it along the alphabet.
+- So count the letters in the cipher text and take the most frequent one. Assume it stands for `E`, and the distance between them is the key.
+- Example: if `H` is the most common cipher letter, then `H` minus `E` is 3 places, so the key is probably 3.
+- It needs a long enough text. On a short text the guess can be wrong, so try the next most common letter.
+
+**Solution:** none inside the cipher. Modern ciphers such as AES have keys with vast numbers of possibilities, and they scramble the letters rather than only shifting them.
 
 ## Information leaking
 
@@ -52,8 +64,9 @@ K H O O R   (L, L -> O, O: leak)    M G U M V   (L, L -> U, M: no pattern)
 ```
 
 - With no pattern left, there is nothing to analyse, and every key is equally likely.
+- Another example: `AAA` with shifts 5, 19, 2 becomes `FTC`. The repeated letter no longer shows.
 - OTP rules: the key is truly random, as long as the message, used once only, and kept secret.
-- The cost: the key is as long as the message and must be shared safely first. This is the symmetric key-sharing problem again, see [Symmetric encryption](symmetric-encryption.md).
+- The cost: the key is as long as the message and must be shared safely first. This is the symmetric key-sharing problem again, see [Symmetric encryption](index.md).
 
 ## Example (Python)
 
@@ -95,8 +108,8 @@ print(cipher_text, "->", caesar_decrypt(cipher_text, 3))
 - `% 26` wraps `Z` round to `A`. Spaces and punctuation are left alone.
 - Decrypting is the same shift with a negative key, which is why the cipher is symmetric.
 - Try it yourself in the cryptography playground:
-  - Notebook: [caesar.ipynb](playground/caesar.ipynb). GitHub shows it but does not run it. [Open it in Google Colab](https://colab.research.google.com/github/nokri-mohammed/learning-notes/blob/main/notes/cryptography/playground/caesar.ipynb) to run it (works once published).
-  - Script: [caesar.py](playground/caesar.py). Run `python3 caesar.py` for the demo, `python3 caesar.py "HELLO" -k 3` to encrypt, add `-d` to decrypt, or use `--crack` to try all 25 keys.
+  - Notebook: [caesar.ipynb](../playground/caesar.ipynb). GitHub shows it but does not run it. [Open it in Google Colab](https://colab.research.google.com/github/nokri-mohammed/learning-notes/blob/main/notes/cryptography/playground/caesar.ipynb) to run it (works once published).
+  - The notebook also has the cracking code: brute force, frequency analysis, a dictionary check and a language model.
 
 ## Frequency analysis (Python)
 
@@ -151,6 +164,7 @@ print(frequency_analysis(cipher_text))               # (3, 'THIS IS A MESSAGE')
 
 ## Related
 
-- [Symmetric encryption](symmetric-encryption.md): the same idea, with strong modern keys.
-- [Encryption and hashing](hashing-encryption.md)
-- [Cryptography](index.md)
+- [Vigenère cipher](vigenere-cipher.md): Caesar with a keyword, so each letter has its own shift.
+- [Symmetric encryption](index.md): the same idea, with strong modern keys.
+- [Encryption and hashing](../hashing-encryption.md)
+- [Cryptography](../index.md)
