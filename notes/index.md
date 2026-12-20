@@ -1,11 +1,11 @@
 ---
-title: Learning notes
+title: Second brain
 tags: [home]
 date: 2026-11-15
-description: Short notes and interactive pages, one subject at a time.
+description: Short notes for quick recall, one subject at a time.
 ---
 
-Short notes and interactive pages, one subject at a time. Pick a subject to start.
+Short notes for quick recall, one subject at a time. Pick a subject to start.
 
 ## Subjects
 
