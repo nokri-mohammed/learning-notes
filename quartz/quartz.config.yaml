@@ -1,7 +1,7 @@
 # Quartz v5 config, copied over the cloned Quartz root at build time.
 # Derived from quartz.config.default.yaml at v5.0.0. Plugins are fetched at the commits in quartz.lock.json.
 configuration:
-  pageTitle: Learning notes
+  pageTitle: Second brain
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
