@@ -40,10 +40,6 @@ flowchart LR
   H -. "cannot go back" .-> D
 ```
 
-## Example (Node)
-
-`crypto.createHash('sha256').update(data).digest('hex')` is hashing. `crypto.createCipheriv(...)` is encryption.
-
 ## Related
 
 - [Symmetric encryption](symmetric-encryption/index.md)

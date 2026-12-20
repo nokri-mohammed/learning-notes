@@ -45,7 +45,7 @@ key length   key space
 
 ## Try it
 
-- Notebook: [vigenere.ipynb](../playground/vigenere.ipynb). GitHub shows it but does not run it. [Open it in Google Colab](https://colab.research.google.com/github/nokri-mohammed/learning-notes/blob/main/notes/cryptography/playground/vigenere.ipynb) to run it (works once published).
+- Notebook: <a href="https://github.com/nokri-mohammed/learning-notes/blob/main/notes/cryptography/playground/vigenere.ipynb" target="_blank" rel="noopener">vigenere.ipynb</a>. GitHub shows it but does not run it. <a href="https://colab.research.google.com/github/nokri-mohammed/learning-notes/blob/main/notes/cryptography/playground/vigenere.ipynb" target="_blank" rel="noopener">Open it in Google Colab</a> to run it.
 
 ## Related
 
